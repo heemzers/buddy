@@ -62,6 +62,10 @@ export async function sendSignal(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ payload: payload || null }),
   });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: "Unknown error" }));
+    throw new Error(err.detail || `HTTP ${res.status}`);
+  }
   return res.json();
 }
 
@@ -74,6 +78,10 @@ export async function injectPrompt(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ payload: prompt }),
   });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: "Unknown error" }));
+    throw new Error(err.detail || `HTTP ${res.status}`);
+  }
   return res.json();
 }
 
@@ -141,11 +149,19 @@ export async function resumeRun(
 
 export async function stopAgentInstant(): Promise<{ ok: boolean }> {
   const res = await fetch(`${getApiBase()}/api/agent/stop`, { method: "POST" });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: "Unknown error" }));
+    throw new Error(err.detail || `HTTP ${res.status}`);
+  }
   return res.json();
 }
 
 export async function killAgent(): Promise<{ ok: boolean }> {
   const res = await fetch(`${getApiBase()}/api/agent/kill`, { method: "POST" });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: "Unknown error" }));
+    throw new Error(err.detail || `HTTP ${res.status}`);
+  }
   return res.json();
 }
 
@@ -155,6 +171,10 @@ export async function unlockSession(
   const res = await fetch(`${getApiBase()}/api/runs/${runId}/unlock`, {
     method: "POST",
   });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: "Unknown error" }));
+    throw new Error(err.detail || `HTTP ${res.status}`);
+  }
   return res.json();
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import {
   sendSignal,
   injectPrompt,
@@ -16,11 +16,13 @@ export function useControl(
   addEvent: (event: FeedEvent) => void
 ) {
   const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
 
   const exec = useCallback(
     async (action: () => Promise<unknown>, label: string) => {
-      if (busy) return;
+      if (busyRef.current) return;
       setBusy(true);
+      busyRef.current = true;
       try {
         await action();
         addEvent({
@@ -36,9 +38,10 @@ export function useControl(
         });
       } finally {
         setBusy(false);
+        busyRef.current = false;
       }
     },
-    [busy, addEvent]
+    [addEvent]
   );
 
   const pause = useCallback(

@@ -95,7 +95,8 @@ function milestoneFromAudit(event: FeedEvent): GroupedEvent | null {
       return { type: "milestone", label: "Run Ended", detail: String(d.status || ""), color: "#88ccff", ts, event };
     case "permission_allowed":
     case "subagent_stuck":
-      return null; // Skip — permission_allowed too frequent, subagent_stuck not currently emitted
+    case "subagent_timeout":
+      return null; // Skip — permission_allowed too frequent, subagent_stuck/subagent_timeout not currently emitted
     case "sdk_config":
       return null; // Too noisy, skip
     case "rate_limit":
