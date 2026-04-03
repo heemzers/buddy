@@ -91,6 +91,8 @@ function milestoneFromAudit(event: FeedEvent): GroupedEvent | null {
       return { type: "milestone", label: "Push Failed", detail: String(d.error || "").slice(0, 100), color: "#ff4444", ts, event };
     case "permission_denied":
       return { type: "milestone", label: "Permission Denied", detail: String(d.tool_name || ""), color: "#ff4444", ts, event };
+    case "run_ended":
+      return { type: "milestone", label: "Run Ended", detail: String(d.status || ""), color: "#88ccff", ts, event };
     case "permission_allowed":
     case "subagent_stuck":
       return null; // Skip — permission_allowed too frequent, subagent_stuck not currently emitted
