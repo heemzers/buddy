@@ -6,7 +6,7 @@ import { getToolCategory, type ToolCategory } from "./types";
 export type GroupedEvent =
   | { type: "llm_message"; role: string; text: string; thinking: string; ts: string }
   | { type: "tool_group"; category: ToolCategory; label: string; tools: ToolCall[]; ts: string; totalDuration: number }
-  | { type: "agent_run"; tool: ToolCall; childTools: ToolCall[]; finalText: string; ts: string }
+  | { type: "agent_run"; tool: ToolCall; childTools: ToolCall[]; finalText: string; agentType: string; ts: string }
   | { type: "edit_group"; tools: ToolCall[]; ts: string; totalDuration: number }
   | { type: "bash_group"; tools: ToolCall[]; ts: string; totalDuration: number }
   | { type: "playwright_group"; tools: ToolCall[]; ts: string; totalDuration: number }
@@ -158,6 +158,15 @@ export function groupEvents(events: FeedEvent[]): GroupedEvent[] {
     }
   }
 
+  const subagentTypes = new Map<string, string>();
+  for (const ev of events) {
+    if (ev._kind === "audit" && ev.data.event_type === "subagent_start") {
+      const tuid = ev.data.details?.tool_use_id as string;
+      const agentType = ev.data.details?.agent_type as string;
+      if (tuid && agentType) subagentTypes.set(tuid, agentType);
+    }
+  }
+
   const result: GroupedEvent[] = [];
   let i = 0;
 
@@ -249,7 +258,8 @@ export function groupEvents(events: FeedEvent[]): GroupedEvent[] {
       if (cat === AGENT_CATEGORY) {
         const children = (tc.tool_use_id && agentCallToChildren.get(tc.tool_use_id)) || [];
         const finalText = (tc.tool_use_id && subagentFinalTexts.get(tc.tool_use_id)) || "";
-        result.push({ type: "agent_run", tool: tc, childTools: children, finalText, ts: tc.ts });
+        const agentType = (tc.tool_use_id && subagentTypes.get(tc.tool_use_id)) || "";
+        result.push({ type: "agent_run", tool: tc, childTools: children, finalText, agentType, ts: tc.ts });
         i++;
         continue;
       }

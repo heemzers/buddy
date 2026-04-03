@@ -508,7 +508,9 @@ function BashGroupCard({ tools, ts, totalDuration }: { tools: ToolCall[]; ts: st
 /* ── Agent Run ── */
 const IDLE_WARN_MS = 60_000; // 1 min — show warning (backend handles kill at 10 min)
 
-function AgentRunCard({ tool, childTools, finalText, ts }: { tool: ToolCall; childTools: ToolCall[]; finalText: string; ts: string }) {
+function AgentRunCard({ tool, childTools, finalText, agentType, ts }: {
+  tool: ToolCall; childTools: ToolCall[]; finalText: string; agentType: string; ts: string
+}) {
   const [expanded, setExpanded] = useState(false);
   const [showPrompt, setShowPrompt] = useState(false);
   const [showFinalText, setShowFinalText] = useState(false);
@@ -516,7 +518,7 @@ function AgentRunCard({ tool, childTools, finalText, ts }: { tool: ToolCall; chi
   const input = tool.input_data || {};
   const description = (input.description as string) || "Sub-agent task";
   const prompt = (input.prompt as string) || "";
-  const subType = (input.subagent_type as string) || "general";
+  const subType = agentType || (input.subagent_type as string) || "general";
   const isPending = tool.phase === "pre" && !tool.output_data;
 
   const lastActivityTs = childTools.length > 0
@@ -959,7 +961,7 @@ export function GroupedEventCard({ event, isLast = false }: { event: GroupedEven
     case "playwright_group":
       return <PlaywrightGroupCard tools={event.tools} ts={event.ts} totalDuration={event.totalDuration} />;
     case "agent_run":
-      return <AgentRunCard tool={event.tool} childTools={event.childTools} finalText={event.finalText} ts={event.ts} />;
+      return <AgentRunCard tool={event.tool} childTools={event.childTools} finalText={event.finalText} agentType={event.agentType} ts={event.ts} />;
     case "single_tool":
       return <SingleToolCard tool={event.tool} />;
     case "usage_tick":
