@@ -14,7 +14,7 @@ import { getApiBase } from "@/lib/constants";
 interface FieldConfig {
   key: keyof Settings;
   label: string;
-  statusKey: keyof SettingsStatus;
+  statusKey?: keyof SettingsStatus;
   placeholder: string;
   secret: boolean;
   helpText: string;
@@ -41,7 +41,6 @@ const FIELDS: FieldConfig[] = [
   {
     key: "max_budget_usd",
     label: "Default Max Budget (USD)",
-    statusKey: "has_github_repo", // not a real gate, always optional
     placeholder: "50",
     secret: false,
     helpText: "Optional. Default max spend per run. Can be overridden when starting a run.",
@@ -389,7 +388,7 @@ export default function SettingsPage() {
           {FIELDS.map((field) => {
             const currentValue = settings[field.key] || "";
             const editValue = edits[field.key];
-            const isSet = field.key !== "max_budget_usd" && status?.[field.statusKey as keyof SettingsStatus];
+            const isSet = field.statusKey ? status?.[field.statusKey] : false;
             const isSecret = field.secret;
             const show = showSecrets[field.key] || false;
 

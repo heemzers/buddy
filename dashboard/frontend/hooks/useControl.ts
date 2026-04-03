@@ -42,12 +42,18 @@ export function useControl(
   );
 
   const pause = useCallback(
-    () => exec(() => sendSignal(runId!, "pause"), "Pause signal sent"),
+    () => {
+      if (!runId) return;
+      return exec(() => sendSignal(runId, "pause"), "Pause signal sent");
+    },
     [exec, runId]
   );
 
   const resume = useCallback(
-    () => exec(() => sendSignal(runId!, "resume"), "Resume signal sent"),
+    () => {
+      if (!runId) return;
+      return exec(() => sendSignal(runId, "resume"), "Resume signal sent");
+    },
     [exec, runId]
   );
 
@@ -64,29 +70,35 @@ export function useControl(
   );
 
   const inject = useCallback(
-    (prompt: string) =>
-      exec(
-        () => injectPrompt(runId!, prompt),
+    (prompt: string) => {
+      if (!runId) return;
+      return exec(
+        () => injectPrompt(runId, prompt),
         `Prompt injected (${prompt.length} chars)`
-      ),
+      );
+    },
     [exec, runId]
   );
 
   const unlock = useCallback(
-    () =>
-      exec(
-        () => unlockSession(runId!),
+    () => {
+      if (!runId) return;
+      return exec(
+        () => unlockSession(runId),
         "Session gate unlocked — agent can now call end_session"
-      ),
+      );
+    },
     [exec, runId]
   );
 
   const resumeSession = useCallback(
-    () =>
-      exec(
-        () => resumeRun(runId!),
+    () => {
+      if (!runId) return;
+      return exec(
+        () => resumeRun(runId),
         "Resuming previous session..."
-      ),
+      );
+    },
     [exec, runId]
   );
 
