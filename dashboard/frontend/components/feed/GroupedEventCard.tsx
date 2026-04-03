@@ -308,7 +308,7 @@ function LLMMessageCard({ role, text, thinking, ts, isLast }: { role: string; te
         <span className="text-[9px] text-[#777] tabular-nums">{fmtTime(ts)}</span>
         {thinking && (
           <button onClick={() => setShowThinking(!showThinking)}
-            className="ml-auto text-[9px] text-[#888] hover:text-[#888] transition-colors flex items-center gap-1">
+            className="ml-auto text-[9px] text-[#888] hover:text-[#ccc] transition-colors flex items-center gap-1">
             <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="5" cy="5" r="3.5" /><circle cx="5" cy="5" r="1" /></svg>
             {showThinking ? "hide reasoning" : "show reasoning"}
           </button>
@@ -326,7 +326,7 @@ function LLMMessageCard({ role, text, thinking, ts, isLast }: { role: string; te
       {text && (
         <div className="relative">
           {isLong && (
-            <button onClick={() => setCollapsed(!collapsed)} className="absolute top-0 right-0 text-[9px] text-[#888] hover:text-[#888] transition-colors">
+            <button onClick={() => setCollapsed(!collapsed)} className="absolute top-0 right-0 text-[9px] text-[#888] hover:text-[#ccc] transition-colors">
               [{collapsed ? "expand" : "collapse"}]
             </button>
           )}

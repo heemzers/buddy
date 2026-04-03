@@ -288,6 +288,8 @@ export const AUDIT_EVENT_META: Record<string, AuditEventMeta> = {
   rate_limit_fallback: { label: "Model Fallback",    color: "text-[#ffaa00]",  bg: "bg-[#ffaa00]/[0.04]", iconColor: "#ffaa00" },
   rate_limit_waiting:  { label: "Rate Limit Wait",   color: "text-[#ffaa00]",  bg: "bg-[#ffaa00]/[0.04]", iconColor: "#ffaa00" },
   permission_denied:   { label: "Permission Denied", color: "text-[#ff4444]",  bg: "bg-[#ff4444]/[0.04]", iconColor: "#ff4444" },
+  permission_allowed:  { label: "Permission Allowed", color: "text-[#00ff88]",  bg: "bg-[#00ff88]/[0.04]", iconColor: "#00ff88" },
+  subagent_stuck:      { label: "Subagent Stuck",   color: "text-[#ff4444]",  bg: "bg-[#ff4444]/[0.04]", iconColor: "#ff4444" },
 };
 
 /* ── WorkTree Types ── */

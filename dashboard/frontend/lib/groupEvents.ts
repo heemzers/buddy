@@ -81,6 +81,19 @@ function milestoneFromAudit(event: FeedEvent): GroupedEvent | null {
       return { type: "milestone", label: "Stop Requested", detail: String(d.reason || ""), color: "#ff8844", ts, event };
     case "rate_limit_paused":
       return { type: "milestone", label: "Rate Limited", detail: `wait ${d.wait_seconds || "?"}s`, color: "#ffaa00", ts, event };
+    case "prompt_injected":
+      return { type: "milestone", label: "Prompt Injected", detail: String(d.prompt || "").slice(0, 100), color: "#88ccff", ts, event };
+    case "session_resumed":
+      return { type: "milestone", label: "Session Resumed", detail: `branch ${String(d.branch || "").slice(0, 40)}`, color: "#00ff88", ts, event };
+    case "auto_commit":
+      return { type: "milestone", label: "Auto Commit", detail: String(d.reason || "").slice(0, 100), color: "#888888", ts, event };
+    case "push_failed":
+      return { type: "milestone", label: "Push Failed", detail: String(d.error || "").slice(0, 100), color: "#ff4444", ts, event };
+    case "permission_denied":
+      return { type: "milestone", label: "Permission Denied", detail: String(d.tool_name || ""), color: "#ff4444", ts, event };
+    case "permission_allowed":
+    case "subagent_stuck":
+      return null; // Skip — permission_allowed too frequent, subagent_stuck not currently emitted
     case "sdk_config":
       return null; // Too noisy, skip
     case "rate_limit":
