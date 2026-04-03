@@ -131,9 +131,10 @@ export default function SettingsPage() {
 
   const handleRemoveRepo = async (slug: string) => {
     try {
-      await fetch(`${getApiBase()}/api/repos/${encodeURIComponent(slug)}`, {
+      const res = await fetch(`${getApiBase()}/api/repos/${encodeURIComponent(slug)}`, {
         method: "DELETE",
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const r = await fetchRepos();
       setRepos(r);
     } catch (err) {
@@ -143,11 +144,12 @@ export default function SettingsPage() {
 
   const handleSetActive = async (slug: string) => {
     try {
-      await fetch(`${getApiBase()}/api/repos/active`, {
+      const res = await fetch(`${getApiBase()}/api/repos/active`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ repo: slug }),
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const [s, cfg] = await Promise.all([fetchSettingsStatus(), fetchSettings()]);
       setStatus(s);
       setSettings(cfg);

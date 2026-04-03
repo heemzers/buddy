@@ -25,6 +25,10 @@ export async function setActiveRepo(repo: string): Promise<{ ok: boolean }> {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ repo }),
   });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: "Unknown error" }));
+    throw new Error(err.detail || `HTTP ${res.status}`);
+  }
   return res.json();
 }
 
@@ -101,6 +105,7 @@ export interface AgentHealth {
 export async function fetchAgentHealth(): Promise<AgentHealth> {
   try {
     const res = await fetch(`${getApiBase()}/api/agent/health`);
+    if (!res.ok) return { status: "unreachable", current_run_id: null };
     return res.json();
   } catch (err) {
     console.warn("Agent health check failed:", err);
